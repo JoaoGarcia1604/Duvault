@@ -1,12 +1,30 @@
 import Logo from "../components/Logo";
+import { useState } from "react";
 
 export default function Register() {
+
+    const[name, setName] = useState("");
+    const[email, setEmail] = useState("");
+    const[password, setPassword] = useState("");
+    const[confirmPassword, setConfirmPassword] = useState("");
+
+    function handleRegister(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        console.log({
+            name,
+            email,
+            password,
+            confirmPassword,
+        });
+    }
+
   return (
     <main>
 
         <Logo/>
 
-        <form className="register-box">
+        <form className="register-box" onSubmit={handleRegister}>
             <h2>Cadastre-se</h2>
             <div className="register-field-box">
                 <div className="register-field">
@@ -16,6 +34,8 @@ export default function Register() {
                     id="name"
                     name="name"
                     placeholder="Digite seu nome"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
                     required                                           
                     />
                 </div>
@@ -25,7 +45,9 @@ export default function Register() {
                     type="email"
                     id="email"
                     name="email"
-                    placeholder="Digite seu email"   
+                    placeholder="Digite seu email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}   
                     required                                        
                     />
                 </div><div className="register-field">
@@ -34,7 +56,9 @@ export default function Register() {
                     type="password"
                     id="password"
                     name="password"
-                    placeholder="Digite sua senha" 
+                    placeholder="Digite sua senha"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)} 
                     required                                         
                     />
                 </div>
@@ -44,7 +68,9 @@ export default function Register() {
                     type="password"
                     id="confirmPassword"
                     name="confirmPassword"
-                    placeholder="Confirme sua senha"    
+                    placeholder="Confirme sua senha"
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}    
                     required                                       
                     />
                 </div>
